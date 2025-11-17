@@ -1,0 +1,80 @@
+@model IEnumerable<Enrollment>
+@{
+    ViewData["Title"] = "Student Transcript";
+    var student = ViewData["Student"] as Student;
+    var gpa = ViewData["GPA"] as string;
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mb-4" data-aos="fade-right">
+        <i class="fas fa-file-alt me-2"></i>Student Transcript
+    </h1>
+
+    <div class="card mb-4" data-aos="fade-up">
+        <div class="card-body">
+            <form asp-action="StudentTranscript" method="get">
+                <div class="row g-3">
+                    <div class="col-md-10">
+                        <select name="studentId" class="form-select" asp-items="ViewBag.Students">
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Generate</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (student != null)
+    {
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-header">
+                <h5 class="mb-0">Transcript for @student.FullName</h5>
+                <small class="text-muted">GPA: @gpa</small>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credits</th>
+                                <th>Instructor</th>
+                                <th>Grade</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var enrollment in Model)
+                            {
+                                <tr>
+                                    <td>@enrollment.Section.Course.CourseCode</td>
+                                    <td>@enrollment.Section.Course.CourseName</td>
+                                    <td>@enrollment.Section.Course.Credits</td>
+                                    <td>@enrollment.Section.Instructor.FullName</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(enrollment.Grade))
+                                        {
+                                            <span class="badge bg-@(enrollment.Grade == "A" ? "success" : enrollment.Grade == "B" ? "info" : enrollment.Grade == "C" ? "warning" : "danger")">
+                                                @enrollment.Grade
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>@(enrollment.Score?.ToString("F2") ?? "-")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

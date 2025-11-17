@@ -1,0 +1,154 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mb-4" data-aos="fade-right">
+        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+    </h1>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Students</h6>
+                            <h2 class="mb-0 counter" data-target="@Model.TotalStudents">0</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate fa-3x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Courses</h6>
+                            <h2 class="mb-0 counter" data-target="@Model.TotalCourses">0</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-book fa-3x text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Instructors</h6>
+                            <h2 class="mb-0 counter" data-target="@Model.TotalInstructors">0</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher fa-3x text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Enrollments</h6>
+                            <h2 class="mb-0 counter" data-target="@Model.TotalEnrollments">0</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-list fa-3x text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Enrollments -->
+    <div class="row">
+        <div class="col-12" data-aos="fade-up" data-aos-delay="500">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Recent Enrollments</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentEnrollments.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Course</th>
+                                        <th>Section</th>
+                                        <th>Enrollment Date</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var enrollment in Model.RecentEnrollments)
+                                    {
+                                        <tr>
+                                            <td>@enrollment.Student.FullName</td>
+                                            <td>@enrollment.Section.Course.CourseCode</td>
+                                            <td>@enrollment.Section.SectionNumber</td>
+                                            <td>@enrollment.EnrollmentDate.ToString("MM/dd/yyyy")</td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(enrollment.Grade))
+                                                {
+                                                    <span class="badge bg-@(enrollment.Grade == "A" ? "success" : enrollment.Grade == "B" ? "info" : enrollment.Grade == "C" ? "warning" : "danger")">
+                                                        @enrollment.Grade
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No recent enrollments.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Animate counters
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 30);
+            });
+        });
+    </script>
+}
+

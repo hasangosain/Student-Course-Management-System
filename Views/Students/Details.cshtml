@@ -1,0 +1,101 @@
+@model Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-right">
+        <h1>Student Details</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                <i class="fas fa-edit me-2"></i>Edit
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6" data-aos="fade-up">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Name:</dt>
+                        <dd class="col-sm-8">@Model.FullName</dd>
+
+                        <dt class="col-sm-4">Email:</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+
+                        <dt class="col-sm-4">Phone:</dt>
+                        <dd class="col-sm-8">@Model.PhoneNumber</dd>
+
+                        <dt class="col-sm-4">Date of Birth:</dt>
+                        <dd class="col-sm-8">@Model.DateOfBirth.ToString("MM/dd/yyyy")</dd>
+
+                        <dt class="col-sm-4">Address:</dt>
+                        <dd class="col-sm-8">@(Model.Address ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">Enrollment Date:</dt>
+                        <dd class="col-sm-8">@Model.EnrollmentDate.ToString("MM/dd/yyyy")</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Enrollments</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Enrollments.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Section</th>
+                                        <th>Instructor</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var enrollment in Model.Enrollments)
+                                    {
+                                        <tr>
+                                            <td>@enrollment.Section.Course.CourseCode</td>
+                                            <td>@enrollment.Section.SectionNumber</td>
+                                            <td>@enrollment.Section.Instructor.FullName</td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(enrollment.Grade))
+                                                {
+                                                    <span class="badge bg-@(enrollment.Grade == "A" ? "success" : enrollment.Grade == "B" ? "info" : enrollment.Grade == "C" ? "warning" : "danger")">
+                                                        @enrollment.Grade
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No enrollments found.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

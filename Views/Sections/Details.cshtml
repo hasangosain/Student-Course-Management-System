@@ -1,0 +1,83 @@
+@model Section
+@{
+    ViewData["Title"] = "Section Details";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-right">
+        <h1>Section Details</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6" data-aos="fade-up">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Section:</dt>
+                        <dd class="col-sm-8">@Model.SectionNumber</dd>
+                        <dt class="col-sm-4">Course:</dt>
+                        <dd class="col-sm-8">@Model.Course.CourseCode - @Model.Course.CourseName</dd>
+                        <dt class="col-sm-4">Instructor:</dt>
+                        <dd class="col-sm-8">@Model.Instructor.FullName</dd>
+                        <dt class="col-sm-4">Semester:</dt>
+                        <dd class="col-sm-8">@Model.Semester @Model.Year</dd>
+                        <dt class="col-sm-4">Capacity:</dt>
+                        <dd class="col-sm-8">@Model.Enrollments.Count / @Model.Capacity</dd>
+                        <dt class="col-sm-4">Time:</dt>
+                        <dd class="col-sm-8">@(Model.Time ?? "N/A")</dd>
+                        <dt class="col-sm-4">Room:</dt>
+                        <dd class="col-sm-8">@(Model.Room ?? "N/A")</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="card">
+                <div class="card-header">Enrolled Students</div>
+                <div class="card-body">
+                    @if (Model.Enrollments.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var enrollment in Model.Enrollments)
+                                    {
+                                        <tr>
+                                            <td>@enrollment.Student.FullName</td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(enrollment.Grade))
+                                                {
+                                                    <span class="badge bg-@(enrollment.Grade == "A" ? "success" : enrollment.Grade == "B" ? "info" : enrollment.Grade == "C" ? "warning" : "danger")">
+                                                        @enrollment.Grade
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No students enrolled.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

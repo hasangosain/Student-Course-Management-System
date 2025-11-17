@@ -1,0 +1,27 @@
+@model Section
+@{
+    ViewData["Title"] = "Delete Section";
+}
+
+<div class="container">
+    <h1 class="mb-4 text-danger">Delete Section</h1>
+    <div class="alert alert-warning">Are you sure you want to delete this section?</div>
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Section:</dt>
+                <dd class="col-sm-9">@Model.SectionNumber</dd>
+                <dt class="col-sm-3">Course:</dt>
+                <dd class="col-sm-9">@Model.Course.CourseCode</dd>
+            </dl>
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

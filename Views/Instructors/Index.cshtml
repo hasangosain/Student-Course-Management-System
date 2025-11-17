@@ -1,0 +1,59 @@
+@model IEnumerable<Instructor>
+@{
+    ViewData["Title"] = "Instructors";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-right">
+        <h1><i class="fas fa-chalkboard-teacher me-2"></i>Instructors</h1>
+        <a asp-action="Create" class="btn btn-primary ripple-effect">
+            <i class="fas fa-plus me-2"></i>Add New Instructor
+        </a>
+    </div>
+
+    <div class="card mb-4" data-aos="fade-up">
+        <div class="card-body">
+            <form asp-action="Index" method="get">
+                <div class="row g-3">
+                    <div class="col-md-10">
+                        <input type="text" name="searchString" class="form-control" placeholder="Search..." value="@ViewData["CurrentFilter"]" />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-search me-2"></i>Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="card course-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.FullName</h5>
+                        <p class="card-text"><i class="fas fa-envelope me-2"></i>@item.Email</p>
+                        <p class="card-text"><i class="fas fa-phone me-2"></i>@item.PhoneNumber</p>
+                        <p class="card-text"><i class="fas fa-building me-2"></i>@(item.Department ?? "N/A")</p>
+                        <p class="card-text"><i class="fas fa-door-open me-2"></i>@(item.OfficeLocation ?? "N/A")</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">
+                            <i class="fas fa-eye me-1"></i>Details
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit me-1"></i>Edit
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash me-1"></i>Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

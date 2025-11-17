@@ -1,0 +1,75 @@
+@model IEnumerable<Enrollment>
+@{
+    ViewData["Title"] = "Grades";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mb-4" data-aos="fade-right">
+        <i class="fas fa-chart-line me-2"></i>Grade Management
+    </h1>
+
+    <div class="card mb-4" data-aos="fade-up">
+        <div class="card-body">
+            <form asp-action="Index" method="get">
+                <div class="row g-3">
+                    <div class="col-md-10">
+                        <select name="sectionId" class="form-select" asp-items="ViewBag.Sections">
+                            <option value="">All Sections</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-outline-primary w-100">Filter</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Section</th>
+                            <th>Score</th>
+                            <th>Grade</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Student.FullName</td>
+                                <td>@item.Section.Course.CourseCode</td>
+                                <td>@item.Section.SectionNumber</td>
+                                <td>@(item.Score?.ToString("F2") ?? "-")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Grade))
+                                    {
+                                        <span class="badge bg-@(item.Grade == "A" ? "success" : item.Grade == "B" ? "info" : item.Grade == "C" ? "warning" : "danger")">
+                                            @item.Grade
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Not graded</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit me-1"></i>Edit Grade
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

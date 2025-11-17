@@ -1,0 +1,122 @@
+@model Dictionary<string, int>
+@{
+    ViewData["Title"] = "Grade Distribution";
+    var course = ViewData["Course"] as Course;
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mb-4" data-aos="fade-right">
+        <i class="fas fa-chart-pie me-2"></i>Grade Distribution
+    </h1>
+
+    <div class="card mb-4" data-aos="fade-up">
+        <div class="card-body">
+            <form asp-action="GradeDistribution" method="get">
+                <div class="row g-3">
+                    <div class="col-md-10">
+                        <select name="courseId" class="form-select" asp-items="ViewBag.Courses">
+                            <option value="">Select Course</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Generate</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (course != null && Model.Any())
+    {
+        <div class="row">
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">@course.CourseCode - @course.CourseName</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="gradeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Distribution Table</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Grade</th>
+                                        <th>Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.OrderBy(x => x.Key))
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="badge bg-@(item.Key == "A" ? "success" : item.Key == "B" ? "info" : item.Key == "C" ? "warning" : "danger")">
+                                                    @item.Key
+                                                </span>
+                                            </td>
+                                            <td>@item.Value</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @if (course != null && Model.Any())
+    {
+        <script>
+            const ctx = document.getElementById('gradeChart').getContext('2d');
+            const gradeData = @Html.Raw(Json.Serialize(Model.Keys));
+            const countData = @Html.Raw(Json.Serialize(Model.Values));
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: gradeData,
+                    datasets: [{
+                        label: 'Number of Students',
+                        data: countData,
+                        backgroundColor: [
+                            'rgba(40, 167, 69, 0.8)',
+                            'rgba(23, 162, 184, 0.8)',
+                            'rgba(255, 193, 7, 0.8)',
+                            'rgba(220, 53, 69, 0.8)',
+                            'rgba(108, 117, 125, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(40, 167, 69, 1)',
+                            'rgba(23, 162, 184, 1)',
+                            'rgba(255, 193, 7, 1)',
+                            'rgba(220, 53, 69, 1)',
+                            'rgba(108, 117, 125, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
+    }
+}
+
